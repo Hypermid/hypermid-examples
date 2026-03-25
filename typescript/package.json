@@ -1,0 +1,29 @@
+{
+  "name": "hypermid-examples",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Working examples for the HyperMid Partner API and TypeScript SDK",
+  "type": "module",
+  "scripts": {
+    "example:quote": "tsx src/01-basic-quote.ts",
+    "example:swap": "tsx src/02-cross-chain-swap.ts",
+    "example:near": "tsx src/03-near-intents-swap.ts",
+    "example:deposit": "tsx src/04-manual-deposit.ts",
+    "example:onramp": "tsx src/05-onramp-checkout.ts",
+    "example:multi": "tsx src/06-multi-chain-quote.ts",
+    "example:analytics": "tsx src/07-partner-analytics.ts",
+    "example:webhook": "tsx src/08-webhook-server.ts",
+    "example:polling": "tsx src/09-polling-status.ts",
+    "example:errors": "tsx src/10-error-handling.ts"
+  },
+  "dependencies": {
+    "@hypermid/sdk": "latest"
+  },
+  "devDependencies": {
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0",
+    "@types/node": "^20.11.0",
+    "@types/express": "^4.17.21",
+    "express": "^4.18.2"
+  }
+}
