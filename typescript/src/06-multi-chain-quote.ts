@@ -7,7 +7,7 @@
  * Run: npx tsx src/06-multi-chain-quote.ts
  */
 
-import { HyperMid, ChainId } from "@hypermid/sdk";
+import { Hypermid, ChainId } from "@hypermid/sdk";
 
 // Token addresses
 const USDC_ETHEREUM = "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48";
@@ -26,7 +26,7 @@ interface RouteComparison {
 }
 
 async function main() {
-  const hm = new HyperMid({
+  const hm = new Hypermid({
     apiKey: process.env.HYPERMID_API_KEY,
   });
 

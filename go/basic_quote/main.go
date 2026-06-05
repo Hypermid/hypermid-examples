@@ -1,4 +1,4 @@
-// basic_quote demonstrates the simplest HyperMid interaction:
+// basic_quote demonstrates the simplest Hypermid interaction:
 // getting a swap quote for ETH → USDC on Arbitrum.
 //
 // Run: go run ./basic_quote/
@@ -21,7 +21,7 @@ const (
 	usdcArbitrum = "0xaf88d065e77c8cC2239327C5EDb3A432268e5831"
 )
 
-// APIResponse is the standard HyperMid envelope.
+// APIResponse is the standard Hypermid envelope.
 type APIResponse struct {
 	Data  json.RawMessage `json:"data"`
 	Error *APIError       `json:"error"`

@@ -11,7 +11,7 @@
  */
 
 import {
-  HyperMid,
+  Hypermid,
   ChainId,
   waitForLiFiCompletion,
   waitForDepositCompletion,
@@ -20,7 +20,7 @@ import {
 } from "@hypermid/sdk";
 
 async function main() {
-  const hm = new HyperMid({
+  const hm = new Hypermid({
     apiKey: process.env.HYPERMID_API_KEY,
   });
 

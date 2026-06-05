@@ -10,7 +10,7 @@
  * Run: HYPERMID_API_KEY=your_key npx tsx src/07-partner-analytics.ts
  */
 
-import { HyperMid, HyperMidError } from "@hypermid/sdk";
+import { Hypermid, HypermidError } from "@hypermid/sdk";
 
 async function main() {
   const apiKey = process.env.HYPERMID_API_KEY;
@@ -20,7 +20,7 @@ async function main() {
     process.exit(1);
   }
 
-  const hm = new HyperMid({ apiKey });
+  const hm = new Hypermid({ apiKey });
 
   // Step 1: Get partner info
   console.log("--- Partner Info ---");
@@ -107,7 +107,7 @@ async function main() {
 }
 
 main().catch((err) => {
-  if (err instanceof HyperMidError && err.status === 401) {
+  if (err instanceof HypermidError && err.status === 401) {
     console.error("Authentication failed. Check your HYPERMID_API_KEY.");
   } else {
     console.error("Error:", err.message);

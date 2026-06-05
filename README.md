@@ -1,10 +1,10 @@
-# HyperMid Examples
+# Hypermid Examples
 
-Working code examples for the [HyperMid](https://hypermid.io) Partner API and SDKs.
+Working code examples for the [Hypermid](https://hypermid.io) Partner API and SDKs.
 
-## What is HyperMid?
+## What is Hypermid?
 
-HyperMid is a unified swap, bridge, and fiat on-ramp API that aggregates liquidity across 90+ blockchain networks. It combines:
+Hypermid is a unified swap, bridge, and fiat on-ramp API that aggregates liquidity across 90+ blockchain networks. It combines:
 
 - **LI.FI** for EVM cross-chain swaps and bridges
 - **Near Intents (1Click)** for non-EVM chains (NEAR, TON, Tron, XRP, Dogecoin, and more)
@@ -61,7 +61,7 @@ cargo run --bin basic_quote
 | `07-partner-analytics.ts` | Partner profile, volume stats, transaction history, and webhook management. Requires API key. |
 | `08-webhook-server.ts` | Express webhook receiver with HMAC-SHA256 signature verification using `verifyWebhookSignature()`. |
 | `09-polling-status.ts` | Status polling patterns: LI.FI by tx hash, Near Intents by deposit address, custom exponential backoff. |
-| `10-error-handling.ts` | Handling `HyperMidError`, `HyperMidTimeoutError`, `HyperMidNetworkError`. Rate limit retry and graceful fallback. |
+| `10-error-handling.ts` | Handling `HypermidError`, `HypermidTimeoutError`, `HypermidNetworkError`. Rate limit retry and graceful fallback. |
 
 ### Go (4 examples)
 
@@ -84,7 +84,7 @@ cargo run --bin basic_quote
 
 ### Providers
 
-HyperMid routes swaps through the best available provider:
+Hypermid routes swaps through the best available provider:
 
 - **`lifi`** — EVM cross-chain swaps. Returns a `transactionRequest` that you sign with your wallet (ethers.js, viem, go-ethereum, etc.).
 - **`near-intents`** — Non-EVM and cross-ecosystem swaps. Returns a `depositAddress` where you send tokens. Supports both wallet-based and manual deposits.

@@ -2,7 +2,7 @@
  * 04 — Manual Deposit Flow: XRP → ETH with QR code
  *
  * Some chains (XRP, Dogecoin, Litecoin, etc.) don't have wallet connectors.
- * For these, HyperMid uses "manual" deposit mode:
+ * For these, Hypermid uses "manual" deposit mode:
  *   1. Call execute() with depositMode: "manual"
  *   2. Display the deposit address (and memo if required) to the user
  *   3. The user sends tokens manually (e.g., from their XRP wallet app)
@@ -13,7 +13,7 @@
  */
 
 import {
-  HyperMid,
+  Hypermid,
   ChainId,
   isNearIntentsRoute,
   waitForDepositCompletion,
@@ -28,7 +28,7 @@ const MY_XRP_ADDRESS = "rYourXRPAddressHere";
 const MY_ETH_ADDRESS = "0xYourEthAddressHere";
 
 async function main() {
-  const hm = new HyperMid({
+  const hm = new Hypermid({
     apiKey: process.env.HYPERMID_API_KEY,
   });
 

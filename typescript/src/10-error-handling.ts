@@ -1,14 +1,14 @@
 /**
  * 10 — Error Handling: Handling all error types gracefully
  *
- * The HyperMid SDK throws typed errors that you can catch and handle
+ * The Hypermid SDK throws typed errors that you can catch and handle
  * individually:
  *
- *   - HyperMidError: API returned an error response (bad params, no route, rate limited, etc.)
- *   - HyperMidTimeoutError: Request timed out (configurable via timeout option)
- *   - HyperMidNetworkError: Network failure (DNS, connection refused, etc.)
+ *   - HypermidError: API returned an error response (bad params, no route, rate limited, etc.)
+ *   - HypermidTimeoutError: Request timed out (configurable via timeout option)
+ *   - HypermidNetworkError: Network failure (DNS, connection refused, etc.)
  *
- * HyperMidError includes structured data:
+ * HypermidError includes structured data:
  *   - code: machine-readable error code (e.g. "NO_ROUTE_FOUND", "RATE_LIMITED")
  *   - status: HTTP status code
  *   - meta: request ID, timestamp, rate limit info
@@ -18,17 +18,17 @@
  */
 
 import {
-  HyperMid,
-  HyperMidError,
-  HyperMidTimeoutError,
-  HyperMidNetworkError,
+  Hypermid,
+  HypermidError,
+  HypermidTimeoutError,
+  HypermidNetworkError,
   ChainId,
 } from "@hypermid/sdk";
 
 const NATIVE_ETH = "0x0000000000000000000000000000000000000000";
 
 async function main() {
-  const hm = new HyperMid({
+  const hm = new Hypermid({
     apiKey: process.env.HYPERMID_API_KEY,
     timeout: 15_000, // 15 second timeout
   });
@@ -48,9 +48,9 @@ async function main() {
       fromAddress: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
     });
   } catch (err) {
-    if (err instanceof HyperMidError) {
+    if (err instanceof HypermidError) {
       // API error — the request reached the server but was rejected
-      console.log("HyperMidError (API error):");
+      console.log("HypermidError (API error):");
       console.log(`  Code: ${err.code}`);
       console.log(`  Message: ${err.message}`);
       console.log(`  HTTP Status: ${err.status}`);
@@ -74,12 +74,12 @@ async function main() {
           console.log(`    ${toolErr.tool}: ${toolErr.message} (${toolErr.code})`);
         }
       }
-    } else if (err instanceof HyperMidTimeoutError) {
-      console.log("HyperMidTimeoutError:");
+    } else if (err instanceof HypermidTimeoutError) {
+      console.log("HypermidTimeoutError:");
       console.log(`  Message: ${err.message}`);
-      console.log("  Consider increasing the timeout in HyperMidConfig.");
-    } else if (err instanceof HyperMidNetworkError) {
-      console.log("HyperMidNetworkError:");
+      console.log("  Consider increasing the timeout in HypermidConfig.");
+    } else if (err instanceof HypermidNetworkError) {
+      console.log("HypermidNetworkError:");
       console.log(`  Message: ${err.message}`);
       if (err.cause) {
         console.log(`  Cause: ${err.cause.message}`);
@@ -110,7 +110,7 @@ async function main() {
     {
       name: "Partner endpoint without API key",
       fn: () => {
-        const anonClient = new HyperMid(); // No API key
+        const anonClient = new Hypermid(); // No API key
         return anonClient.getPartnerInfo();
       },
     },
@@ -122,7 +122,7 @@ async function main() {
       await scenario.fn();
       console.log("  (Succeeded unexpectedly)\n");
     } catch (err) {
-      if (err instanceof HyperMidError) {
+      if (err instanceof HypermidError) {
         console.log(`  Error code: ${err.code}`);
         console.log(`  Message: ${err.message}`);
         console.log(`  HTTP ${err.status}\n`);
@@ -185,7 +185,7 @@ async function retryOnRateLimit<T>(
     try {
       return await fn();
     } catch (err) {
-      if (err instanceof HyperMidError && err.code === "RATE_LIMITED") {
+      if (err instanceof HypermidError && err.code === "RATE_LIMITED") {
         if (attempt === maxRetries) {
           console.log("  Rate limited — max retries exhausted");
           return null;
@@ -209,8 +209,8 @@ async function retryOnRateLimit<T>(
  * Try to get a quote with multiple ordering strategies as fallback.
  */
 async function getQuoteWithFallback(
-  hm: HyperMid,
-  params: Parameters<HyperMid["getQuote"]>[0],
+  hm: Hypermid,
+  params: Parameters<Hypermid["getQuote"]>[0],
 ) {
   const orders = ["RECOMMENDED", "CHEAPEST", "FASTEST"] as const;
 
@@ -221,7 +221,7 @@ async function getQuoteWithFallback(
       console.log(`  Success with order=${order}`);
       return quote;
     } catch (err) {
-      if (err instanceof HyperMidError && err.code === "NO_ROUTE_FOUND") {
+      if (err instanceof HypermidError && err.code === "NO_ROUTE_FOUND") {
         console.log(`  No route for order=${order}, trying next...`);
         continue;
       }

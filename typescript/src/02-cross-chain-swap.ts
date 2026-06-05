@@ -10,7 +10,7 @@
  */
 
 import {
-  HyperMid,
+  Hypermid,
   ChainId,
   executeSwap,
   isLiFiRoute,
@@ -26,7 +26,7 @@ const USDC_ARBITRUM = "0xaf88d065e77c8cC2239327C5EDb3A432268e5831";
 const MY_WALLET = "0xYourWalletAddressHere";
 
 async function main() {
-  const hm = new HyperMid({
+  const hm = new Hypermid({
     apiKey: process.env.HYPERMID_API_KEY,
   });
 

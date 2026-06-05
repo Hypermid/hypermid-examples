@@ -1,4 +1,4 @@
-// webhook_server sets up an HTTP server that receives HyperMid webhooks
+// webhook_server sets up an HTTP server that receives Hypermid webhooks
 // and verifies their HMAC-SHA256 signatures.
 //
 // Run: go run ./webhook_server/

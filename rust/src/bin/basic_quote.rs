@@ -1,6 +1,6 @@
 //! basic_quote — Simple quote: ETH → USDC on Arbitrum
 //!
-//! Demonstrates the simplest HyperMid API call: getting a swap quote.
+//! Demonstrates the simplest Hypermid API call: getting a swap quote.
 //!
 //! Run: cargo run --bin basic_quote
 
@@ -12,7 +12,7 @@ const BASE_URL: &str = "https://api.hypermid.io";
 const NATIVE_ETH: &str = "0x0000000000000000000000000000000000000000";
 const USDC_ARBITRUM: &str = "0xaf88d065e77c8cC2239327C5EDb3A432268e5831";
 
-/// Standard HyperMid API response envelope.
+/// Standard Hypermid API response envelope.
 #[derive(Debug, Deserialize)]
 struct ApiResponse<T> {
     data: Option<T>,

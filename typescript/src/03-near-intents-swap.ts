@@ -13,7 +13,7 @@
  */
 
 import {
-  HyperMid,
+  Hypermid,
   ChainId,
   executeSwap,
   isNearIntentsRoute,
@@ -30,7 +30,7 @@ const MY_NEAR_ADDRESS = "yourname.near";
 const MY_ETH_ADDRESS = "0xYourEthAddressHere";
 
 async function main() {
-  const hm = new HyperMid({
+  const hm = new Hypermid({
     apiKey: process.env.HYPERMID_API_KEY,
   });
 

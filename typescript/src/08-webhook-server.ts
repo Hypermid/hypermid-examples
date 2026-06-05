@@ -1,7 +1,7 @@
 /**
  * 08 — Webhook Server: Express receiver with signature verification
  *
- * When you register a webhook, HyperMid sends POST requests to your URL
+ * When you register a webhook, Hypermid sends POST requests to your URL
  * whenever events occur (swap completed, on-ramp completed, etc.).
  *
  * Each request includes:
@@ -77,7 +77,7 @@ app.post(
     }
 
     // Step 5: Respond with 200 OK to acknowledge receipt
-    // HyperMid will retry if it doesn't receive a 2xx response.
+    // Hypermid will retry if it doesn't receive a 2xx response.
     res.sendStatus(200);
   },
 );

@@ -1,7 +1,7 @@
 /**
  * 05 — Fiat On-Ramp: USD → ETH via RampNow
  *
- * HyperMid integrates with RampNow to let users buy crypto with fiat currency.
+ * Hypermid integrates with RampNow to let users buy crypto with fiat currency.
  * The flow is:
  *   1. (Optional) Get a price quote
  *   2. Create a checkout session — returns a redirect URL
@@ -11,12 +11,12 @@
  * Run: npx tsx src/05-onramp-checkout.ts
  */
 
-import { HyperMid } from "@hypermid/sdk";
+import { Hypermid } from "@hypermid/sdk";
 
 const MY_WALLET = "0xYourWalletAddressHere";
 
 async function main() {
-  const hm = new HyperMid({
+  const hm = new Hypermid({
     apiKey: process.env.HYPERMID_API_KEY,
   });
 

@@ -2,7 +2,7 @@
   "name": "hypermid-examples",
   "version": "1.0.0",
   "private": true,
-  "description": "Working examples for the HyperMid Partner API and TypeScript SDK",
+  "description": "Working examples for the Hypermid Partner API and TypeScript SDK",
   "type": "module",
   "scripts": {
     "example:quote": "tsx src/01-basic-quote.ts",

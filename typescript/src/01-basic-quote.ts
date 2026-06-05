@@ -2,12 +2,12 @@
  * 01 — Basic Quote: ETH → USDC on Arbitrum
  *
  * Gets a swap quote for bridging native ETH on Ethereum to USDC on Arbitrum.
- * This is the simplest HyperMid API interaction — no wallet or signing needed.
+ * This is the simplest Hypermid API interaction — no wallet or signing needed.
  *
  * Run: npx tsx src/01-basic-quote.ts
  */
 
-import { HyperMid, ChainId } from "@hypermid/sdk";
+import { Hypermid, ChainId } from "@hypermid/sdk";
 
 // Token addresses
 const NATIVE_ETH = "0x0000000000000000000000000000000000000000";
@@ -16,7 +16,7 @@ const USDC_ARBITRUM = "0xaf88d065e77c8cC2239327C5EDb3A432268e5831";
 async function main() {
   // Step 1: Initialize the client
   // API key is optional — anonymous access gets 100 req/min, keyed gets 2000 req/min.
-  const hm = new HyperMid({
+  const hm = new Hypermid({
     apiKey: process.env.HYPERMID_API_KEY,
   });
 
